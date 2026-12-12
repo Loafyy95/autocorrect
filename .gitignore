@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+.bun/
+
+# Claude
+.claude/
+.claude-mem/
+
+# Local config (secrets)
+.env
+*.key
+*.db
+*.db-journal
+
+# Model files (large)
+models/
+*.gguf
+*.bin
+
+# LanguageTool cache
+.cache/language_tool_python/
+
+# Test artifacts
+.coverage
+.tox/

@@ -1,0 +1,99 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+# named autocorrect-win: "autocorrect" is taken on PyPI by an unrelated project
+name = "autocorrect-win"
+version = "0.1.0"
+description = "System-wide, Android-like autocorrect and grammar correction for Windows. Runs locally/offline using a quantized LLM."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Linguistic",
+    "Topic :: Utilities",
+]
+dependencies = [
+    # Core Windows APIs
+    "pywin32>=306",
+    "comtypes>=1.2.0",
+    # Encryption for personal dictionary
+    "cryptography>=42.0.0",
+    # Config
+    "tomli>=2.0.0; python_version < '3.11'",
+    "tomli-w>=1.0.0",
+    # System tray
+    "pystray>=0.19.5",
+    "Pillow>=10.0.0",
+    # Settings app (native window with animated web UI)
+    "pywebview>=5.0",
+    # Fast spelling correction fallback
+    "symspellpy>=6.7.7",
+    # Offline sentence grammar (needs the auto-downloaded portable JRE)
+    "language_tool_python>=3.0",
+    # Utilities
+    "psutil>=5.9.0",
+    "tqdm>=4.66.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "types-requests>=2.31.0",
+]
+build = [
+    "hatch>=1.11.0",
+]
+llm = [
+    "llama-cpp-python>=0.2.90",
+]
+
+[project.scripts]
+autocorrect = "autocorrect.__main__:main"
+autocorrect-cli = "autocorrect.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autocorrect"]
+
+[tool.hatch.envs.default]
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "W", "UP", "B", "C4", "SIM", "T20"]
+ignore = ["S101", "B008"]
+exclude = ["models/", ".venv/", "dist/", "build/"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
