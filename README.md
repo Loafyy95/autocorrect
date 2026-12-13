@@ -46,7 +46,7 @@ pip install "autocorrect-win[llm]"
 Or from source:
 
 ```bash
-git clone https://github.com/Breddium/autocorrect
+git clone https://github.com/Loafyy95/autocorrect
 cd autocorrect
 pip install -e .
 ```
